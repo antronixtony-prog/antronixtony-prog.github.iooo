@@ -1,0 +1,1187 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti mi amor Fernanda ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #78B9DD, #A7D8F0, #65A9D0);
+    color: #111;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.pantalla {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.pantalla.activa {
+    display: flex;
+}
+
+.titulo {
+    font-size: 35px;
+    margin-bottom: 35px;
+    text-shadow: 1px 1px 3px #ffffff80;
+}
+
+.carta {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    min-height: 300px;
+    padding: 40px;
+    border-radius: 5px;
+    box-shadow: 0 10px 25px #0003;
+    position: relative;
+    border: 2px solid #eee;
+}
+
+.carta::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px dashed #A879DC;
+    pointer-events: none;
+}
+
+.carta h2 {
+    margin-bottom: 25px;
+    font-size: 27px;
+}
+
+.texto {
+    font-size: 18px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.boton {
+    background: #A879DC;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: Georgia, serif;
+    box-shadow: 0 5px 12px #0002;
+}
+
+.boton:hover {
+    background: #8854B9;
+    transform: scale(1.05);
+}
+
+/* MENU */
+
+#pantallaMenu {
+    position: relative;
+    overflow: hidden;
+}
+
+.titulo-menu {
+    font-size: 40px;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.botones-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.botones-menu button {
+    width: 280px;
+    max-width: 80vw;
+    padding: 18px;
+    font-size: 20px;
+}
+
+.foto {
+    position: absolute;
+    width: 230px;
+    height: 270px;
+    background: white;
+    padding: 12px;
+    border: 5px solid black;
+    outline: 3px double white;
+    box-shadow: 0 8px 20px #0005;
+    z-index: 1;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto1 {
+    top: 25px;
+    left: 25px;
+    transform: rotate(-8deg);
+}
+
+.foto2 {
+    top: 25px;
+    right: 25px;
+    transform: rotate(8deg);
+}
+
+.foto3 {
+    bottom: 25px;
+    left: 25px;
+    transform: rotate(7deg);
+}
+
+.foto4 {
+    bottom: 25px;
+    right: 25px;
+    transform: rotate(-7deg);
+}
+
+/* LIBRO MUSICAL */
+
+.libro-contenedor {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.libro-titulo {
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.libro-dedicatoria {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #222;
+}
+
+.libro {
+    display: flex;
+    width: 100%;
+    min-height: 480px;
+    background: #e8d5b5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px #0004;
+    border: 3px solid #684b30;
+    perspective: 1500px;
+}
+
+.pagina {
+    width: 50%;
+    padding: 35px;
+    background: linear-gradient(135deg, #fff8e9, #f1e1c5, #fff4dc);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pagina-izquierda {
+    border-right: 2px solid #b49a76;
+    box-shadow: inset -8px 0 15px #0001;
+}
+
+.pagina-derecha {
+    box-shadow: inset 8px 0 15px #0001;
+}
+
+.pagina::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #c5a77d;
+    pointer-events: none;
+}
+
+.titulo-cancion {
+    font-size: 27px;
+    margin: 20px 0 25px;
+    color: #593e28;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+}
+
+.imagen-cancion {
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    border: 6px solid #fffaf0;
+    outline: 2px solid #8c6b46;
+    box-shadow: 0 8px 20px #0003;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.imagen-cancion img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.etiqueta-fragmento {
+    font-size: 16px;
+    color: #8b6c49;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+}
+
+.fragmento {
+    font-size: 21px;
+    line-height: 2;
+    color: #493722;
+    margin-top: 30px;
+    font-style: italic;
+    white-space: pre-line;
+    position: relative;
+    z-index: 1;
+}
+
+.numero-pagina {
+    margin-top: auto;
+    padding-top: 25px;
+    font-size: 15px;
+    color: #9b8060;
+    position: relative;
+    z-index: 1;
+}
+
+.libro.cambiando {
+    animation: pasarPagina 0.45s ease;
+}
+
+@keyframes pasarPagina {
+    0% {
+        opacity: 0.4;
+        transform: rotateY(-8deg) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+    }
+}
+
+.controles-libro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.numero-cancion {
+    font-size: 18px;
+    color: #222;
+    font-weight: bold;
+    min-width: 100px;
+}
+
+/* PELICULAS */
+
+.peliculas-contenedor {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.titulo-peliculas {
+    font-size: 38px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.intro-peliculas {
+    max-width: 800px;
+    margin: 0 auto 35px;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #222;
+}
+
+.galeria-peliculas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+.tarjeta-pelicula {
+    background: rgba(255,255,255,0.88);
+    padding: 18px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px #0003;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.tarjeta-pelicula:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.tarjeta-pelicula img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid #fff;
+    box-shadow: 0 5px 15px #0002;
+}
+
+.tarjeta-pelicula h2 {
+    margin-top: 18px;
+    margin-bottom: 15px;
+    font-size: 23px;
+    color: #222;
+}
+
+.frase-pelicula {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #333;
+    font-style: italic;
+    padding: 10px;
+}
+
+/* TERCERA SORPRESA - COLLAGE VINTAGE */
+
+#sorpresa3 {
+    background: radial-gradient(circle, #604936, #211811);
+    color: #f4e6d1;
+    overflow: hidden;
+}
+
+.collage-contenedor {
+    width: 100%;
+    max-width: 1250px;
+    padding: 15px;
+}
+
+.collage-titulo {
+    font-size: 45px;
+    margin-bottom: 12px;
+    color: #f5dfbd;
+}
+
+.collage-intro {
+    font-size: 19px;
+    margin-bottom: 30px;
+    color: #e7d1b5;
+}
+
+/* COLLAGE MÁS GRANDE */
+
+.collage {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    height: 850px;
+    margin: auto;
+    background:
+        radial-gradient(#b59a7850 1px, transparent 1px),
+        #493222;
+    background-size: 18px 18px;
+    border: 12px solid #38271c;
+    box-shadow: 0 15px 40px #0008;
+    overflow: hidden;
+}
+
+.polaroid {
+    position: absolute;
+    background: #f5eee1;
+    padding: 12px 12px 42px;
+    box-shadow: 0 10px 25px #0008;
+    transition: 0.4s;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+    z-index: 20;
+}
+
+.polaroid span {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: cursive;
+    color: #493629;
+    font-size: 17px;
+}
+
+/* FOTOGRAFÍAS */
+
+.co1 {
+    width: 275px;
+    height: 330px;
+    top: 45px;
+    left: 65px;
+    transform: rotate(-9deg);
+    z-index: 2;
+}
+
+/* SOLO TÚ: MÁS ALARGADA */
+
+.co2 {
+    width: 275px;
+    height: 470px;
+    top: 15px;
+    right: 65px;
+    transform: rotate(8deg);
+    z-index: 2;
+}
+
+.co3 {
+    width: 390px;
+    height: 480px;
+    top: 175px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    z-index: 5;
+}
+
+.co4 {
+    width: 255px;
+    height: 310px;
+    bottom: 30px;
+    left: 60px;
+    transform: rotate(7deg);
+    z-index: 3;
+}
+
+.co5 {
+    width: 255px;
+    height: 310px;
+    bottom: 30px;
+    right: 60px;
+    transform: rotate(-7deg);
+    z-index: 3;
+}
+
+.co6 {
+    width: 220px;
+    height: 270px;
+    top: 310px;
+    left: 20px;
+    transform: rotate(-13deg);
+    z-index: 4;
+}
+
+/* NOTAS */
+
+.nota-collage {
+    position: absolute;
+    background: #d6bd96;
+    color: #513c2c;
+    padding: 15px 20px;
+    font-family: cursive;
+    font-size: 18px;
+    box-shadow: 0 5px 12px #0005;
+    z-index: 1;
+}
+
+.nota1 {
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(3deg);
+}
+
+.nota2 {
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.collage-pie {
+    max-width: 900px;
+    margin: 30px auto 0;
+    font-size: 22px;
+    line-height: 1.8;
+    color: #f5dfbd;
+    font-style: italic;
+}
+
+.boton-volver {
+    margin-top: 30px;
+}
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+
+    .titulo {
+        font-size: 27px;
+    }
+
+    .carta {
+        padding: 30px;
+    }
+
+    .foto {
+        width: 125px;
+        height: 155px;
+        padding: 6px;
+        border-width: 4px;
+    }
+
+    .foto1, .foto2 {
+        top: 15px;
+    }
+
+    .foto3, .foto4 {
+        bottom: 15px;
+    }
+
+    .foto1, .foto3 {
+        left: 12px;
+    }
+
+    .foto2, .foto4 {
+        right: 12px;
+    }
+
+    .titulo-menu {
+        font-size: 32px;
+        margin-bottom: 25px;
+    }
+
+    .botones-menu {
+        gap: 15px;
+    }
+
+    .botones-menu button {
+        width: 220px;
+        padding: 13px;
+        font-size: 17px;
+    }
+
+    .libro-titulo {
+        font-size: 29px;
+    }
+
+    .libro-dedicatoria {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .libro {
+        min-height: 400px;
+    }
+
+    .pagina {
+        padding: 20px 12px;
+    }
+
+    .titulo-cancion {
+        font-size: 19px;
+        margin: 15px 0;
+    }
+
+    .imagen-cancion {
+        height: 180px;
+        border-width: 4px;
+    }
+
+    .etiqueta-fragmento {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .fragmento {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-top: 20px;
+    }
+
+    .numero-pagina {
+        font-size: 12px;
+    }
+
+    .controles-libro {
+        gap: 10px;
+    }
+
+    .controles-libro .boton {
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+
+    .numero-cancion {
+        font-size: 15px;
+        min-width: 65px;
+    }
+
+    .titulo-peliculas {
+        font-size: 29px;
+    }
+
+    .intro-peliculas {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .galeria-peliculas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tarjeta-pelicula img {
+        height: 350px;
+    }
+
+    .tarjeta-pelicula h2 {
+        font-size: 21px;
+    }
+
+    .frase-pelicula {
+        font-size: 16px;
+    }
+
+    /* COLLAGE EN CELULAR */
+
+    .collage-contenedor {
+        padding: 5px;
+    }
+
+    .collage-titulo {
+        font-size: 30px;
+    }
+
+    .collage-intro {
+        font-size: 15px;
+    }
+
+    .collage {
+        height: 570px;
+        max-width: 500px;
+        border-width: 7px;
+    }
+
+    .co1 {
+        width: 145px;
+        height: 180px;
+        top: 30px;
+        left: 10px;
+    }
+
+    /* SOLO TÚ: MÁS ALARGADA EN CELULAR */
+
+    .co2 {
+        width: 145px;
+        height: 250px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .co3 {
+        width: 230px;
+        height: 290px;
+        top: 130px;
+    }
+
+    .co4 {
+        width: 130px;
+        height: 160px;
+        bottom: 12px;
+        left: 7px;
+    }
+
+    .co5 {
+        width: 130px;
+        height: 160px;
+        bottom: 12px;
+        right: 7px;
+    }
+
+    .co6 {
+        width: 105px;
+        height: 135px;
+        top: 205px;
+        left: 0;
+    }
+
+    .polaroid {
+        padding: 6px 6px 28px;
+    }
+
+    .polaroid span {
+        font-size: 11px;
+        bottom: 6px;
+    }
+
+    .nota-collage {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .nota1 {
+        top: 5px;
+    }
+
+    .nota2 {
+        bottom: 5px;
+    }
+
+    .collage-pie {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CARTA PRINCIPAL -->
+
+<section class="pantalla activa" id="pantallaCarta">
+
+    <h1 class="titulo">
+        Para ti mi amor Fernanda ❤️
+    </h1>
+
+    <div class="carta">
+        <h2>Una carta para ti amorcito</h2>
+        <p class="texto">
+Amorcito quise hacer esta pequeña pagina web para ti no es mucho pero es hechito con este corazoncito que tengo espero que te guste asi como a mi me gusto hacertelo 
+        </p>
+    </div>
+
+    <button class="boton" style="margin-top:30px"
+    onclick="cambiarPantalla('pantallaMenu')">
+        Abrir menú
+    </button>
+
+</section>
+
+<!-- MENU -->
+
+<section class="pantalla" id="pantallaMenu">
+
+    <div class="foto foto1">
+        <img src="foto1.jpg" alt="Foto 1">
+    </div>
+
+    <div class="foto foto2">
+        <img src="foto2.jpg" alt="Foto 2">
+    </div>
+
+    <div class="foto foto3">
+        <img src="foto3.jpg" alt="Foto 3">
+    </div>
+
+    <div class="foto foto4">
+        <img src="foto4.jpg" alt="Foto 4">
+    </div>
+
+    <h1 class="titulo-menu"> ❤️❤️❤️❤️❤️❤️❤️</h1>
+
+    <div class="botones-menu">
+
+        <button class="boton"
+        onclick="cambiarPantalla('sorpresa1')">
+            ❤️AMOR❤️
+        </button>
+
+        <button class="boton"
+        onclick="cambiarPantalla('sorpresa2')">
+            ❤️❤️TE❤️❤️
+        </button>
+
+        <button class="boton"
+        onclick="cambiarPantalla('sorpresa3')">
+           ❤️❤️❤️AMO❤️❤️❤️
+        </button>
+
+    </div>
+
+    <button class="boton boton-volver"
+    onclick="cambiarPantalla('pantallaCarta')">
+        Volver a la carta
+    </button>
+
+</section>
+
+<!-- SORPRESA 1: MUSICA -->
+
+<section class="pantalla" id="sorpresa1">
+
+    <div class="libro-contenedor">
+
+        <h1 class="libro-titulo">Musicasss</h1>
+
+        <p class="libro-dedicatoria">
+            Amorcito a veces es mejor expresar nuestros sentimientos con canciones porque hay algunas canciones que pueden decir mucho mas que mil palabras y aqui te dejo algunas de nuestras canciones con algunas frases
+        </p>
+
+        <div class="libro" id="libro">
+
+            <div class="pagina pagina-izquierda">
+
+                <h2 class="titulo-cancion" id="tituloCancion">
+                    Nombre de la canción
+                </h2>
+
+                <div class="imagen-cancion">
+                    <img id="imagenCancion" src="musica1.jpg"
+                    alt="Imagen de la canción">
+                </div>
+
+                <p class="etiqueta-fragmento" id="artistaCancion">
+                    Artista
+                </p>
+
+                <p class="numero-pagina" id="numeroIzquierda">
+                    01
+                </p>
+
+            </div>
+
+            <div class="pagina pagina-derecha">
+
+                <p class="etiqueta-fragmento">
+                    Un pequeño fragmento
+                </p>
+
+                <p class="fragmento" id="fragmentoCancion">
+                    Una dedicatoria especial para ti.
+                </p>
+
+                <p class="numero-pagina" id="numeroDerecha">
+                    02
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="controles-libro">
+
+            <button class="boton" onclick="cancionAnterior()">
+                ◀ Anterior
+            </button>
+
+            <span class="numero-cancion" id="numeroCancion">
+                1 / 5
+            </span>
+
+            <button class="boton" onclick="cancionSiguiente()">
+                Siguiente ▶
+            </button>
+
+        </div>
+
+    </div>
+
+    <button class="boton boton-volver"
+    onclick="cambiarPantalla('pantallaMenu')">
+        Volver al menú ❤️
+    </button>
+
+</section>
+
+<!-- SORPRESA 2: PELICULAS -->
+
+<section class="pantalla" id="sorpresa2">
+
+    <div class="peliculas-contenedor">
+
+        <h1 class="titulo-peliculas">Amor en otros mundos</h1>
+
+        <p class="intro-peliculas">
+            amor tambien te puedo representar algunos sentimientos amorosos de algunas peliculas y aqui te dejo algunas de ellas, teamo
+        </p>
+
+        <div class="galeria-peliculas">
+
+            <div class="tarjeta-pelicula">
+                <img src="pelicula1.jpg" alt="Blue y Perla">
+                <h2>Blue y Perla</h2>
+                <p class="frase-pelicula">
+                    Tus ojos son hermosos, no los míos. Digo, los míos no están mal, pero los tuyos... apuesto que puedes ver con ellos.
+                </p>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="pelicula2.jpg" alt="Peter y Gwen">
+                <h2>Peter y Gwen</h2>
+                <p class="frase-pelicula">
+                    Tú eres mi camino y siempre vas a ser mi camino.
+                </p>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="pelicula3.jpg" alt="Mavis y Johnny">
+                <h2>Mavis y Johnny</h2>
+                <p class="frase-pelicula">Eres mi click.</p>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="pelicula4.jpg" alt="La Dama y el Vagabundo">
+                <h2>La Dama y el Vagabundo</h2>
+                <p class="frase-pelicula">
+                    Amor, así somos. Yo soy un vagabundo y tú una dama, y el amor de mi vida.
+                </p>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="pelicula5.jpg" alt="Meliodas y Elizabeth">
+                <h2>Meliodas y Elizabeth</h2>
+                <p class="frase-pelicula">
+                    Tú eres mi propósito en esta vida.
+                </p>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="pelicula6.jpg" alt="Shrek y Fiona">
+                <h2>Shrek y Fiona</h2>
+                <p class="frase-pelicula">
+                    Siempre creí que yo te rescaté de la torre del dragón... pero tú me rescataste a mí.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="boton boton-volver"
+    onclick="cambiarPantalla('pantallaMenu')">
+        Volver al menú ❤️
+    </button>
+
+</section>
+
+<!-- SORPRESA 3: COLLAGE VINTAGE -->
+
+<section class="pantalla" id="sorpresa3">
+
+    <div class="collage-contenedor">
+
+        <h1 class="collage-titulo">Tú + Yo ♡</h1>
+
+        <p class="collage-intro">
+            Algunos de mis recuerdos favoritos tienen algo en común: tú.
+        </p>
+
+        <div class="collage">
+
+            <div class="nota-collage nota1">
+                Siempre tú y yo ♡
+            </div>
+
+            <div class="nota-collage nota2">
+                Mi lugar favorito es contigo ♡
+            </div>
+
+            <div class="polaroid co1">
+                <img src="co1.jpg" alt="Nuestro recuerdo 1">
+                <span>Mi persona favorita ♡</span>
+            </div>
+
+            <div class="polaroid co2">
+                <img src="co2.jpg" alt="Nuestro recuerdo 2">
+                <span>Solo tú ♡</span>
+            </div>
+
+            <div class="polaroid co3">
+                <img src="co3.jpg" alt="Nuestro recuerdo principal">
+                <span>Tú + Yo ♡</span>
+            </div>
+
+            <div class="polaroid co4">
+                <img src="co4.jpg" alt="Nuestro recuerdo 4">
+                <span>Mi felicidad ♡</span>
+            </div>
+
+            <div class="polaroid co5">
+                <img src="co5.jpg" alt="Nuestro recuerdo 5">
+                <span>Recuerdos para siempre ♡</span>
+            </div>
+
+            <div class="polaroid co6">
+                <img src="co6.jpg" alt="Nuestro recuerdo 6">
+                <span>Solo nosotros ♡</span>
+            </div>
+
+        </div>
+
+        <p class="collage-pie">
+            De todos los recuerdos que podría guardar,
+            mis favoritos siempre serán los que tienen algo de ti. ♡
+        </p>
+
+    </div>
+
+    <button class="boton boton-volver"
+    onclick="cambiarPantalla('pantallaMenu')">
+        Volver al menú ❤️
+    </button>
+
+</section>
+
+<script>
+
+/* CAMBIAR PANTALLAS */
+
+function cambiarPantalla(id) {
+
+    document.querySelectorAll(".pantalla").forEach(function(pantalla) {
+        pantalla.classList.remove("activa");
+    });
+
+    document.getElementById(id).classList.add("activa");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* CANCIONES */
+
+const canciones = [
+
+    {
+        titulo: "Yoko",
+        artista: "Álvaro Díaz",
+        imagen: "musica1.jpg",
+        fragmento: "<strong>Te quiero siempre a mi ladito como Yoko.</strong><br><br><u><strong>Prefiero tus labio' a cualquier premio</strong></u><br><br><strong>Si tú me quisiste cuando ni yo me quería</strong>"
+    },
+
+    {
+        titulo: "Amor de siempre",
+        artista: "Cuco",
+        imagen: "musica2.jpg",
+        fragmento: "<u><strong>Cuando veo esos ojos, ahí es donde quiero vivir</strong></u><br><br><u><strong>Si me besan eso labios, ay, así quiero morir</strong></u><br><br><u><strong>Quiero ver esa sonrisa en mi cama al amanecer</strong></u>"
+    },
+
+    {
+        titulo: "Cosas que no te dije",
+        artista: "Saiko",
+        imagen: "musica3.jpg",
+        fragmento: "<strong>Vamos a escribir nuestras iniciales juntas</strong><br><br><u><strong>Que yo te quiero dormida en la cama con mi hoodie</strong></u><br><br><strong>El horóscopo dice que somos compatibles</strong>"
+    },
+
+    {
+        titulo: "Amame",
+        artista: "El Gran Combo de Puerto Rico",
+        imagen: "musica4.jpg",
+        fragmento: "<strong>Ya no sé como decirte que eres mi vida</strong><br><br><u><strong>Abrázame con ternura y suelta tu pelo largo</strong></u><br><br><strong>Ámame con gran ternura, que luego la pasión se convierta en locura</strong>"
+    },
+
+    {
+        titulo: "Corazón sin cara",
+        artista: "Prince Royce",
+        imagen: "musica5.jpg",
+        fragmento: "<u><strong>Que linda eres sin maquillaje</strong></u><br><br><strong>Y te prometo que lo nuestro nunca va a terminar</strong><br><br><u><strong>Ni con un deseo, sabes que nada de ti irá a cambiar</strong></u>"
+    }
+
+];
+
+let paginaActual = 0;
+
+function mostrarCancion() {
+
+    let cancion = canciones[paginaActual];
+
+    document.getElementById("tituloCancion").textContent =
+        cancion.titulo;
+
+    document.getElementById("imagenCancion").src =
+        cancion.imagen;
+
+    document.getElementById("artistaCancion").textContent =
+        cancion.artista;
+
+    document.getElementById("fragmentoCancion").innerHTML =
+        cancion.fragmento;
+
+    document.getElementById("numeroCancion").textContent =
+        (paginaActual + 1) + " / " + canciones.length;
+
+    document.getElementById("numeroIzquierda").textContent =
+        String(paginaActual * 2 + 1).padStart(2, "0");
+
+    document.getElementById("numeroDerecha").textContent =
+        String(paginaActual * 2 + 2).padStart(2, "0");
+
+}
+
+function animarLibro() {
+
+    const libro = document.getElementById("libro");
+
+    libro.classList.remove("cambiando");
+
+    void libro.offsetWidth;
+
+    libro.classList.add("cambiando");
+
+}
+
+function cancionSiguiente() {
+
+    if (paginaActual < canciones.length - 1) {
+        paginaActual++;
+        mostrarCancion();
+        animarLibro();
+    }
+
+}
+
+function cancionAnterior() {
+
+    if (paginaActual > 0) {
+        paginaActual--;
+        mostrarCancion();
+        animarLibro();
+    }
+
+}
+
+mostrarCancion();
+
+</script>
+
+</body>
+</html>
